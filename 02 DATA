@@ -1,0 +1,106 @@
+INSERT INTO season (season_id, name, start_date, end_date) VALUES
+ (1,'2024-25','2024-08-09','2025-05-25'),
+ (2,'2025-26','2025-08-08','2026-05-24'),
+ (3,'2026-27','2026-08-14','2027-05-23');
+
+INSERT INTO stadium (stadium_id, name, city, capacity) VALUES
+ (1,'Rams Park','Istanbul',52000),
+ (2,'Sukru Saracoglu Stadium','Istanbul',47000),
+ (3,'Besiktas Park','Istanbul',42000),
+ (4,'Papara Park','Trabzon',40000),
+ (5,'Basaksehir Fatih Terim Stadium','Istanbul',17000),
+ (6,'Konya Buyuksehir Stadium','Konya',42000);
+
+INSERT INTO team (team_id, name, city, founded_year, stadium_id) VALUES
+ (1,'Galatasaray','Istanbul',1905,1),
+ (2,'Fenerbahce','Istanbul',1907,2),
+ (3,'Besiktas','Istanbul',1903,3),
+ (4,'Trabzonspor','Trabzon',1967,4),
+ (5,'Istanbul Basaksehir','Istanbul',1990,5),
+ (6,'Konyaspor','Konya',1922,6);
+
+INSERT INTO player (player_id, first_name, last_name, birth_date, nationality, position) VALUES
+ (1,'Emre','Aydin','1998-03-14','Turkey','FW'),
+ (2,'Kaan','Demir','2000-07-02','Turkey','MF'),
+ (3,'Mert','Yalcin','1995-11-21','Turkey','GK'),
+ (4,'Cem','Arslan','1997-01-30','Turkey','FW'),
+ (5,'Onur','Sahin','1999-05-18','Turkey','DF'),
+ (6,'Lucas','Ferreira','1996-09-09','Brazil','MF'),
+ (7,'Yusuf','Kaya','2001-02-25','Turkey','FW'),
+ (8,'Arda','Polat','1999-12-03','Turkey','MF'),
+ (9,'Selim','Ozturk','1994-06-17','Turkey','DF'),
+ (10,'Victor','Okoye','1998-08-11','Nigeria','FW'),
+ (11,'Tolga','Erdem','1997-04-05','Turkey','MF'),
+ (12,'Hakan','Gunes','1993-10-28','Turkey','GK'),
+ (13,'Murat','Aksoy','2000-01-12','Turkey','FW'),
+ (14,'Deniz','Kurt','1996-03-22','Turkey','DF'),
+ (15,'Ali','Tekin','1998-07-30','Turkey','MF'),
+ (16,'Serkan','Bulut','1999-09-15','Turkey','FW'),
+ (17,'Volkan','Turk','1997-11-08','Turkey','MF'),
+ (18,'Furkan','Dogan','2002-02-19','Turkey','DF');
+
+INSERT INTO player_contract (player_id, team_id, season_id, jersey_no, start_date, end_date) VALUES
+ (1,1,3,9,'2026-07-01','2028-06-30'),  (2,1,3,8,'2026-07-01','2029-06-30'),  (3,1,3,1,'2025-07-01','2027-06-30'),
+ (4,2,3,10,'2026-07-01','2028-06-30'), (5,2,3,4,'2025-07-01','2027-06-30'),  (6,2,3,7,'2026-07-01','2029-06-30'),
+ (7,3,3,11,'2026-07-01','2028-06-30'), (8,3,3,6,'2025-07-01','2027-06-30'),  (9,3,3,5,'2024-07-01','2027-06-30'),
+ (10,4,3,9,'2026-07-01','2029-06-30'), (11,4,3,8,'2025-07-01','2027-06-30'), (12,4,3,1,'2024-07-01','2027-06-30'),
+ (13,5,3,9,'2026-07-01','2028-06-30'), (14,5,3,3,'2025-07-01','2027-06-30'), (15,5,3,6,'2026-07-01','2028-06-30'),
+ (16,6,3,19,'2026-07-01','2028-06-30'),(17,6,3,8,'2025-07-01','2027-06-30'), (18,6,3,4,'2026-07-01','2029-06-30');
+
+INSERT INTO coach (coach_id, first_name, last_name, birth_date, nationality) VALUES
+ (1,'Ahmet','Kaplan','1971-04-12','Turkey'),
+ (2,'Mehmet','Soylu','1968-09-23','Turkey'),
+ (3,'Hasan','Bozkurt','1974-01-16','Turkey'),
+ (4,'Carlos','Mendes','1970-06-05','Portugal'),
+ (5,'Stefan','Novak','1975-12-01','Serbia'),
+ (6,'Irfan','Cakir','1980-03-27','Turkey');
+
+INSERT INTO coach_assignment (coach_id, team_id, season_id, start_date) VALUES
+ (1,1,3,'2026-06-01'),(2,2,3,'2026-06-10'),(3,3,3,'2025-07-01'),
+ (4,4,3,'2026-06-15'),(5,5,3,'2025-06-20'),(6,6,3,'2026-06-05');
+
+INSERT INTO referee (referee_id, first_name, last_name, city, license_class) VALUES
+ (1,'Oguz','Tanriverdi','Ankara','FIFA'),
+ (2,'Levent','Aksu','Izmir','FIFA'),
+ (3,'Reha','Isik','Bursa','A'),
+ (4,'Tamer','Sonmez','Antalya','A'),
+ (5,'Burcu','Yazici','Istanbul','B');
+
+INSERT INTO match (match_id, season_id, matchday, match_date, home_team_id, away_team_id, stadium_id, referee_id, home_score, away_score, status) VALUES
+ (1,3,1,'2026-08-15 20:00',1,6,1,1,2,0,'PLAYED'),
+ (2,3,1,'2026-08-16 19:00',2,5,2,2,1,1,'PLAYED'),
+ (3,3,1,'2026-08-16 21:45',3,4,3,3,0,2,'PLAYED'),
+ (4,3,2,'2026-08-22 19:00',6,4,6,4,1,1,'PLAYED'),
+ (5,3,2,'2026-08-23 19:00',5,3,5,5,0,1,'PLAYED'),
+ (6,3,2,'2026-08-23 21:45',1,2,1,1,2,2,'PLAYED'),
+ (7,3,3,'2026-08-29 19:00',2,6,2,2,3,0,'PLAYED'),
+ (8,3,3,'2026-08-30 19:00',3,1,3,3,1,2,'PLAYED'),
+ (9,3,3,'2026-08-30 21:45',4,5,4,4,2,0,'PLAYED'),
+ (10,3,4,'2026-12-05 19:00',6,5,6,5,NULL,NULL,'SCHEDULED'),
+ (11,3,4,'2026-12-06 19:00',1,4,1,2,NULL,NULL,'SCHEDULED'),
+ (12,3,4,'2026-12-06 21:45',2,3,2,1,NULL,NULL,'SCHEDULED');
+
+INSERT INTO match_event (match_id, player_id, event_type, minute) VALUES
+ (1,1,'GOAL',23),(1,2,'GOAL',67),(1,17,'YELLOW_CARD',55),
+ (2,4,'GOAL',34),(2,13,'GOAL',78),(2,5,'YELLOW_CARD',40),(2,14,'RED_CARD',85),
+ (3,10,'GOAL',12),(3,10,'GOAL',81),(3,9,'YELLOW_CARD',60),
+ (4,16,'GOAL',30),(4,11,'GOAL',74),(4,18,'YELLOW_CARD',45),
+ (5,7,'GOAL',90),(5,15,'YELLOW_CARD',70),
+ (6,1,'GOAL',10),(6,4,'GOAL',25),(6,6,'GOAL',58),(6,2,'GOAL',88),(6,5,'RED_CARD',77),
+ (7,4,'GOAL',15),(7,6,'GOAL',44),(7,4,'GOAL',69),(7,17,'YELLOW_CARD',50),
+ (8,8,'GOAL',20),(8,1,'GOAL',55),(8,1,'GOAL',82),(8,9,'YELLOW_CARD',33),(8,2,'YELLOW_CARD',61),
+ (9,10,'GOAL',5),(9,11,'GOAL',63),(9,14,'YELLOW_CARD',40);
+
+INSERT INTO app_user (username, password_hash, role) VALUES
+ ('admin', crypt('Admin123!', gen_salt('bf',10)), 'admin'),
+ ('fan',   crypt('User123!',  gen_salt('bf',10)), 'user'),
+ ('editor',crypt('Editor123!',gen_salt('bf',10)), 'user');
+
+-- keep identity sequences in step with the explicit ids loaded above
+SELECT setval(pg_get_serial_sequence('season','season_id'),(SELECT MAX(season_id) FROM season));
+SELECT setval(pg_get_serial_sequence('stadium','stadium_id'),(SELECT MAX(stadium_id) FROM stadium));
+SELECT setval(pg_get_serial_sequence('team','team_id'),(SELECT MAX(team_id) FROM team));
+SELECT setval(pg_get_serial_sequence('player','player_id'),(SELECT MAX(player_id) FROM player));
+SELECT setval(pg_get_serial_sequence('coach','coach_id'),(SELECT MAX(coach_id) FROM coach));
+SELECT setval(pg_get_serial_sequence('referee','referee_id'),(SELECT MAX(referee_id) FROM referee));
+SELECT setval(pg_get_serial_sequence('match','match_id'),(SELECT MAX(match_id) FROM match));
