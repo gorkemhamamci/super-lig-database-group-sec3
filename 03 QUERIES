@@ -1,0 +1,56 @@
+    TO_CHAR(m.match_date,'DD.MM.YYYY') AS match_date,
+       h.name AS home_team,
+       m.home_score || ' - ' || m.away_score AS score,
+       a.name AS away_team,
+       s.name AS stadium,
+       r.first_name || ' ' || r.last_name AS referee
+FROM match m
+JOIN team    h ON h.team_id    = m.home_team_id
+JOIN team    a ON a.team_id    = m.away_team_id
+JOIN stadium s ON s.stadium_id = m.stadium_id
+JOIN referee r ON r.referee_id = m.referee_id
+WHERE m.season_id = 3 AND m.status = 'PLAYED'
+ORDER BY m.match_date;
+
+-- Q2: GROUP BY + ORDER BY - league table of the 2026-27 season
+SELECT t.name AS team,
+       COUNT(*)                                        AS played,
+       SUM(CASE WHEN x.gf > x.ga THEN 1 ELSE 0 END)    AS won,
+       SUM(CASE WHEN x.gf = x.ga THEN 1 ELSE 0 END)    AS drawn,
+       SUM(CASE WHEN x.gf < x.ga THEN 1 ELSE 0 END)    AS lost,
+       SUM(x.gf)                                       AS gf,
+       SUM(x.ga)                                       AS ga,
+       SUM(x.gf) - SUM(x.ga)                           AS gd,
+       SUM(CASE WHEN x.gf > x.ga THEN 3
+                WHEN x.gf = x.ga THEN 1 ELSE 0 END)    AS points
+FROM (
+      SELECT home_team_id AS team_id, home_score AS gf, away_score AS ga
+      FROM match WHERE season_id = 3 AND status = 'PLAYED'
+      UNION ALL
+      SELECT away_team_id, away_score, home_score
+      FROM match WHERE season_id = 3 AND status = 'PLAYED'
+     ) x
+JOIN team t ON t.team_id = x.team_id
+GROUP BY t.name
+ORDER BY points DESC, gd DESC, gf DESC;
+
+-- Q3: SUBQUERY - teams whose home stadium is larger than the average capacity
+SELECT t.name AS team, s.name AS stadium, s.city, s.capacity
+FROM team t
+JOIN stadium s ON s.stadium_id = t.stadium_id
+WHERE s.capacity > (SELECT AVG(capacity) FROM stadium)
+ORDER BY s.capacity DESC, t.name;
+
+-- Q4: JOIN + GROUP BY + HAVING + ORDER BY - top scorers (at least 2 goals)
+SELECT p.first_name || ' ' || p.last_name AS player,
+       t.name AS team,
+       COUNT(*) AS goals
+FROM match_event e
+JOIN player          p  ON p.player_id  = e.player_id
+JOIN match           m  ON m.match_id   = e.match_id
+JOIN player_contract pc ON pc.player_id = p.player_id AND pc.season_id = m.season_id
+JOIN team            t  ON t.team_id    = pc.team_id
+WHERE e.event_type = 'GOAL'
+GROUP BY p.player_id, p.first_name, p.last_name, t.name
+HAVING COUNT(*) >= 2
+ORDER BY goals DESC, player;
