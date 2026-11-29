@@ -21,8 +21,8 @@ fictitious sample data.
 The database (tables and sample data) and the web app start automatically.
 
 ## Open the application
-- Local: http://localhost:5000
-- Server: http://<SERVER_IP>:5000
+- Local: http://localhost:5432
+- Server: http://<SERVER_IP>:5050
 
 ## Test accounts
 | Role  | Username | Password   | Permissions                     |
