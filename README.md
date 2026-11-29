@@ -2,7 +2,7 @@
 
 CMPE341 Database Design and Management project, Atılım University, 2026-2027 Fall.
 
-**Group members:** Full Name 1, Full Name 2, Full Name 3, Full Name 4
+**Group members:** Görkem Hamamcı
 
 ## About
 A PostgreSQL database and a web application for the Turkish Football League:
